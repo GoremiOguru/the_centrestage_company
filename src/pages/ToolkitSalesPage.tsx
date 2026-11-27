@@ -4,6 +4,7 @@ import { ArrowRight, Check, ShieldCheck } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 import { getApprovedCheckoutUrl } from '../config/toolkitConfig';
 import type { NavigationPath } from '../types';
+import logoImg from '../assets/the_centrestage_company_logo.jpg';
 import './ToolkitSalesPage.css';
 
 interface ToolkitSalesPageProps {
@@ -218,11 +219,14 @@ export const ToolkitSalesPage: React.FC<ToolkitSalesPageProps> = ({ onNavigate }
           <a
             href="/"
             onClick={handleWordmarkClick}
-            aria-label="Naomi Osemedua home"
-            className="wordmark"
+            aria-label="The CentreStage Company home"
+            className="brand-logo-link"
           >
-            <span className="wordmark-name">NAOMI OSEMEDUA</span>
-            <span className="wordmark-sub">THE CENTRESTAGE COMPANY</span>
+            <img
+              src={logoImg}
+              alt="The CentreStage Company"
+              className="brand-logo-img"
+            />
           </a>
 
           <nav className="header-nav" aria-label="Sales page sections">
@@ -680,9 +684,17 @@ export const ToolkitSalesPage: React.FC<ToolkitSalesPageProps> = ({ onNavigate }
       </main>
 
       <footer className="site-footer wrap">
-        <a className="wordmark" href="/" onClick={handleWordmarkClick}>
-          <span className="wordmark-name">NAOMI OSEMEDUA</span>
-          <span className="wordmark-sub">THE CENTRESTAGE COMPANY</span>
+        <a
+          className="brand-logo-link brand-logo-footer"
+          href="/"
+          onClick={handleWordmarkClick}
+          aria-label="The CentreStage Company home"
+        >
+          <img
+            src={logoImg}
+            alt="The CentreStage Company"
+            className="brand-logo-img"
+          />
         </a>
         <span>A practical expression of The Irreplaceable Advantage™</span>
         <a href="mailto:hello@thecentrestagehq.com">Contact us</a>

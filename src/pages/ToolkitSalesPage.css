@@ -147,30 +147,34 @@ body.cs-sales-page-active {
   padding: 18px 0;
 }
 
-.cs-sales-page .wordmark {
+.cs-sales-page .brand-logo-link {
   display: inline-flex;
-  flex-direction: column;
+  align-items: center;
+  padding: 6px 12px;
+  background: #000000;
+  border: 1px solid rgba(166, 124, 55, 0.48);
+  border-radius: 2px;
   text-decoration: none;
-  color: var(--ink);
-  line-height: 1.15;
+  box-shadow: 0 6px 16px -6px rgba(14, 28, 43, 0.22);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.cs-sales-page .wordmark-name {
-  font-family: var(--serif);
-  font-size: 23px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: var(--navy);
+.cs-sales-page .brand-logo-link:hover {
+  border-color: var(--gold-bright);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -8px rgba(14, 28, 43, 0.28);
 }
 
-.cs-sales-page .wordmark-sub {
+.cs-sales-page .brand-logo-img {
+  height: 36px;
+  width: auto;
+  max-width: 190px;
+  object-fit: contain;
   display: block;
-  font-family: var(--sans);
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.26em;
-  color: var(--gold);
-  margin-top: 3px;
+}
+
+.cs-sales-page .brand-logo-footer .brand-logo-img {
+  height: 30px;
 }
 
 .cs-sales-page .header-nav {
@@ -1697,14 +1701,6 @@ body.cs-sales-page-active {
   font-weight: 600;
 }
 
-.cs-sales-page .site-footer .wordmark-name {
-  font-size: 18px;
-}
-
-.cs-sales-page .site-footer .wordmark-sub {
-  font-size: 8.5px;
-}
-
 /* Smart Sticky Bar — slides up smoothly once scrolled past the hero */
 .cs-sales-page .sticky-purchase {
   position: fixed;
@@ -1956,13 +1952,12 @@ body.cs-sales-page-active {
     padding: 14px 0;
   }
 
-  .cs-sales-page .wordmark-name {
-    font-size: 18px;
+  .cs-sales-page .brand-logo-link {
+    padding: 5px 9px;
   }
 
-  .cs-sales-page .wordmark-sub {
-    font-size: 8px;
-    letter-spacing: 0.2em;
+  .cs-sales-page .brand-logo-img {
+    height: 28px;
   }
 
   .cs-sales-page .header-pill {
