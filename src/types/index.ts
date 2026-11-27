@@ -1,4 +1,13 @@
-export type NavigationPath = '/' | '/about' | '/our-work' | '/ecosystem' | '/insights' | '/contact' | '/workshop';
+export type NavigationPath =
+  | '/'
+  | '/about'
+  | '/our-work'
+  | '/ecosystem'
+  | '/insights'
+  | '/contact'
+  | '/workshop'
+  | '/toolkit'
+  | '/make-your-work-impossible-to-ignore';
 
 export interface NavItem {
   label: string;

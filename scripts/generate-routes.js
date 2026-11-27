@@ -26,6 +26,22 @@ const routes = [
     path: '/contact',
     title: 'Contact The CentreStage Company | Start a Conversation',
     description: 'Talk to The CentreStage about reputation, positioning, storytelling, thought leadership, executive presence, partnerships and programmes.'
+  },
+  {
+    path: '/toolkit',
+    canonicalPath: '/toolkit',
+    title: 'Make Your Work Impossible to Ignore | Naomi Osemedua',
+    description: 'Recognise your contributions, document evidence and communicate your value. A practical PDF guide and workbook by Naomi Osemedua, with five bonus PDFs. Preorder ₦9,900. Access 5 December 2026.',
+    ogTitle: 'Make Your Work Impossible to Ignore',
+    ogDescription: 'Turn overlooked contributions into language and evidence you can use. PDF guide, workbook and five bonuses by Naomi Osemedua.'
+  },
+  {
+    path: '/make-your-work-impossible-to-ignore',
+    canonicalPath: '/toolkit',
+    title: 'Make Your Work Impossible to Ignore | Naomi Osemedua',
+    description: 'Recognise your contributions, document evidence and communicate your value. A practical PDF guide and workbook by Naomi Osemedua, with five bonus PDFs. Preorder ₦9,900. Access 5 December 2026.',
+    ogTitle: 'Make Your Work Impossible to Ignore',
+    ogDescription: 'Turn overlooked contributions into language and evidence you can use. PDF guide, workbook and five bonuses by Naomi Osemedua.'
   }
 ];
 
@@ -39,7 +55,9 @@ function generateRoutes() {
   const baseHtml = fs.readFileSync(indexHtmlPath, 'utf-8');
 
   for (const route of routes) {
-    const canonicalUrl = `https://thecentrestagehq.com${route.path}`;
+    const canonicalUrl = `https://thecentrestagehq.com${route.canonicalPath || route.path}`;
+    const ogTitle = route.ogTitle || route.title;
+    const ogDescription = route.ogDescription || route.description;
     
     let routeHtml = baseHtml;
 
@@ -65,11 +83,11 @@ function generateRoutes() {
     );
     routeHtml = routeHtml.replace(
       /<meta\s+property="og:title"\s+content=".*?"\s*\/?>/i,
-      `<meta property="og:title" content="${route.title}" />`
+      `<meta property="og:title" content="${ogTitle}" />`
     );
     routeHtml = routeHtml.replace(
       /<meta\s+property="og:description"\s+content=".*?"\s*\/?>/i,
-      `<meta property="og:description" content="${route.description}" />`
+      `<meta property="og:description" content="${ogDescription}" />`
     );
 
     // 5. Twitter tags
@@ -79,11 +97,11 @@ function generateRoutes() {
     );
     routeHtml = routeHtml.replace(
       /<meta\s+name="twitter:title"\s+content=".*?"\s*\/?>/i,
-      `<meta name="twitter:title" content="${route.title}" />`
+      `<meta name="twitter:title" content="${ogTitle}" />`
     );
     routeHtml = routeHtml.replace(
       /<meta\s+name="twitter:description"\s+content=".*?"\s*\/?>/i,
-      `<meta name="twitter:description" content="${route.description}" />`
+      `<meta name="twitter:description" content="${ogDescription}" />`
     );
 
     const routeDir = path.join(distDir, route.path.replace(/^\//, ''));

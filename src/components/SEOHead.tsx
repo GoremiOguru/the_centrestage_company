@@ -5,13 +5,17 @@ interface SEOHeadProps {
   description: string;
   path?: string;
   image?: string;
+  ogTitle?: string;
+  ogDescription?: string;
 }
 
 export const SEOHead: React.FC<SEOHeadProps> = ({ 
   title, 
   description, 
   path = '', 
-  image = 'https://thecentrestagehq.com/the_centrestage_company_logo.jpg' 
+  image = 'https://thecentrestagehq.com/the_centrestage_company_logo.jpg',
+  ogTitle,
+  ogDescription,
 }) => {
   useEffect(() => {
     // 1. Page Title
@@ -38,15 +42,17 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
       cleanPath = cleanPath.slice(0, -1);
     }
     const canonicalUrl = `https://thecentrestagehq.com${cleanPath === '/' ? '/' : cleanPath}`;
+    const socialTitle = ogTitle || title;
+    const socialDescription = ogDescription || description;
 
-    setMetaTag('property', 'og:title', title);
-    setMetaTag('property', 'og:description', description);
+    setMetaTag('property', 'og:title', socialTitle);
+    setMetaTag('property', 'og:description', socialDescription);
     setMetaTag('property', 'og:url', canonicalUrl);
     setMetaTag('property', 'og:image', image);
 
     // 4. Twitter Cards
-    setMetaTag('name', 'twitter:title', title);
-    setMetaTag('name', 'twitter:description', description);
+    setMetaTag('name', 'twitter:title', socialTitle);
+    setMetaTag('name', 'twitter:description', socialDescription);
     setMetaTag('name', 'twitter:image', image);
 
     // 5. Canonical Link
@@ -57,7 +63,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
       document.head.appendChild(canonicalTag);
     }
     canonicalTag.setAttribute('href', canonicalUrl);
-  }, [title, description, path, image]);
+  }, [title, description, path, image, ogTitle, ogDescription]);
 
   return null;
 };

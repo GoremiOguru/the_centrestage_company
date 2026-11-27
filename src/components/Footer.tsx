@@ -123,6 +123,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <button
+                  onClick={() => handleNav('/toolkit')}
+                  className="text-[#d4af37] hover:text-white transition-colors text-left"
+                >
+                  The Communication Toolkit
+                </button>
+              </li>
+              <li>
+                <button
                   onClick={() => handleNav('/contact')}
                   className="hover:text-white transition-colors"
                 >

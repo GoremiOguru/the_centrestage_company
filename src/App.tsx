@@ -6,27 +6,39 @@ import { AboutPage } from './pages/AboutPage';
 import { WorkPage } from './pages/WorkPage';
 import { EcosystemPage } from './pages/EcosystemPage';
 import { ContactPage } from './pages/ContactPage';
+import { ToolkitSalesPage } from './pages/ToolkitSalesPage';
 import type { NavigationPath } from './types';
+
+const VALID_PATHS: NavigationPath[] = [
+  '/',
+  '/about',
+  '/our-work',
+  '/ecosystem',
+  '/contact',
+  '/toolkit',
+  '/make-your-work-impossible-to-ignore',
+];
+
+function resolvePath(rawPath: string): NavigationPath {
+  const normalized =
+    rawPath.length > 1 && rawPath.endsWith('/') ? rawPath.slice(0, -1) : rawPath;
+  if (VALID_PATHS.includes(normalized as NavigationPath)) {
+    return normalized as NavigationPath;
+  }
+  return '/';
+}
 
 export function App() {
   const [currentPath, setCurrentPath] = useState<NavigationPath>(() => {
     if (typeof window !== 'undefined') {
-      const path = window.location.pathname as NavigationPath;
-      if (['/', '/about', '/our-work', '/ecosystem', '/contact'].includes(path)) {
-        return path;
-      }
+      return resolvePath(window.location.pathname);
     }
     return '/';
   });
 
   useEffect(() => {
     const handlePopState = () => {
-      const path = window.location.pathname as NavigationPath;
-      if (['/', '/about', '/our-work', '/ecosystem', '/contact'].includes(path)) {
-        setCurrentPath(path);
-      } else {
-        setCurrentPath('/');
-      }
+      setCurrentPath(resolvePath(window.location.pathname));
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -37,6 +49,13 @@ export function App() {
     window.history.pushState({}, '', path);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const isStandaloneSalesPage =
+    currentPath === '/toolkit' || currentPath === '/make-your-work-impossible-to-ignore';
+
+  if (isStandaloneSalesPage) {
+    return <ToolkitSalesPage onNavigate={handleNavigate} />;
+  }
 
   const renderPage = () => {
     switch (currentPath) {

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { NAV_ITEMS, SOCIAL_LINKS } from '../data/siteData';
 import type { NavigationPath } from '../types';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Sparkles } from 'lucide-react';
 import { InstagramIcon } from './InstagramIcon';
 import { TikTokIcon } from './TikTokIcon';
 import logoImg from '../assets/the_centrestage_company_logo.jpg';
@@ -14,6 +14,13 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [bannerDismissed, setBannerDismissed] = useState(() => {
+    try {
+      return sessionStorage.getItem('toolkit_banner_dismissed') === 'true';
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -41,10 +48,63 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleDismissBanner = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setBannerDismissed(true);
+    try {
+      sessionStorage.setItem('toolkit_banner_dismissed', 'true');
+    } catch {
+      // ignore storage errors
+    }
+  };
+
   return (
     <>
+      {/* Dismissible Launch Announcement Ribbon */}
+      {!bannerDismissed && (
+        <div
+          role="region"
+          aria-label="Toolkit preorder announcement"
+          className="fixed top-0 left-0 right-0 z-50 h-[38px] sm:h-[40px] bg-gradient-to-r from-[#101c2b] via-[#132436] to-[#101c2b] border-b border-[#d4af37]/35 text-neutral-100 overflow-hidden"
+        >
+          <div className="max-w-7xl mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => handleNavClick('/toolkit')}
+              className="group flex-1 min-w-0 flex items-center justify-center gap-2 sm:gap-3 text-[11px] sm:text-xs tracking-wide text-left sm:text-center focus:outline-none"
+            >
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-[#d4af37] text-black font-bold text-[9px] sm:text-[10px] tracking-[0.14em] uppercase flex-shrink-0">
+                <Sparkles className="w-2.5 h-2.5" />
+                <span>Preorder</span>
+              </span>
+              <span className="truncate text-neutral-100 font-medium">
+                <span className="hidden md:inline">Black Friday Preorder · </span>
+                <strong className="text-white font-semibold">Make Your Work Impossible to Ignore</strong>
+                <span className="hidden sm:inline text-neutral-300"> — Guide + Workbook + 5 Bonuses · ₦9,900</span>
+              </span>
+              <span className="inline-flex items-center gap-1 text-[#d4af37] group-hover:text-white font-semibold underline underline-offset-2 decoration-[#d4af37]/60 flex-shrink-0 transition-colors">
+                <span>Explore</span>
+                <ArrowUpRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleDismissBanner}
+              className="p-1 text-neutral-400 hover:text-white hover:bg-white/10 rounded-full transition-colors flex-shrink-0"
+              aria-label="Dismiss preorder announcement"
+              title="Dismiss announcement"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
+
       <header
-        className={`fixed left-0 right-0 top-0 z-40 transition-all duration-300 ${
+        className={`fixed left-0 right-0 z-40 transition-all duration-300 ${
+          !bannerDismissed ? 'top-[38px] sm:top-[40px]' : 'top-0'
+        } ${
           isScrolled
             ? 'bg-[#08080a]/95 backdrop-blur-md border-b border-[#d4af37]/20 py-2.5 sm:py-3 shadow-2xl'
             : 'bg-transparent py-3 sm:py-4'
@@ -68,6 +128,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
           <nav className="hidden lg:flex items-center space-x-7">
             {NAV_ITEMS.map((item) => {
               const isActive = currentPath === item.path;
+              const isToolkit = item.path === '/toolkit';
               return (
                 <button
                   key={item.path}
@@ -75,10 +136,17 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                   className={`relative text-xs tracking-[0.16em] uppercase transition-all duration-200 py-1 font-medium flex items-center gap-1.5 ${
                     isActive
                       ? 'text-[#d4af37]'
+                      : isToolkit
+                      ? 'text-[#d4af37] hover:text-[#e2bd44]'
                       : 'text-neutral-300 hover:text-white'
                   }`}
                 >
                   <span>{item.label}</span>
+                  {isToolkit && (
+                    <span className="px-1.5 py-0.5 text-[9px] bg-[#d4af37] text-black font-bold rounded-sm uppercase tracking-wider">
+                      New
+                    </span>
+                  )}
                   {isActive && (
                     <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#d4af37] rounded-full" />
                   )}
@@ -133,15 +201,23 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
           <div className="flex flex-col space-y-6 my-8">
             {NAV_ITEMS.map((item) => {
               const isActive = currentPath === item.path;
+              const isToolkit = item.path === '/toolkit';
               return (
                 <button
                   key={item.path}
                   onClick={() => handleNavClick(item.path)}
                   className={`text-left text-2xl font-serif tracking-widest uppercase transition-colors flex items-center justify-between py-3 border-b border-neutral-900 ${
-                    isActive ? 'text-[#d4af37] font-semibold' : 'text-neutral-200 hover:text-white'
+                    isActive || isToolkit ? 'text-[#d4af37] font-semibold' : 'text-neutral-200 hover:text-white'
                   }`}
                 >
-                  <span>{item.label}</span>
+                  <span className="flex items-center gap-3">
+                    <span>{item.label}</span>
+                    {isToolkit && (
+                      <span className="px-2 py-0.5 text-[10px] font-sans bg-[#d4af37] text-black font-bold rounded-sm uppercase tracking-wider">
+                        Preorder
+                      </span>
+                    )}
+                  </span>
                   {isActive && <span className="w-2.5 h-2.5 rounded-full bg-[#d4af37]" />}
                 </button>
               );

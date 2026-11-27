@@ -5,6 +5,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'ABOUT', path: '/about' },
   { label: 'OUR WORK', path: '/our-work' },
   { label: 'ECOSYSTEM', path: '/ecosystem' },
+  { label: 'TOOLKIT', path: '/toolkit' },
   { label: 'CONTACT', path: '/contact' },
 ];
 
