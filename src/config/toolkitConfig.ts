@@ -7,7 +7,7 @@
  * dialog and takes no payment.
  */
 export const TOOLKIT_CONFIG = {
-  checkoutUrl: '',
+  checkoutUrl: 'https://nestuge.com/pdfguide',
 };
 
 declare global {

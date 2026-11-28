@@ -70,35 +70,40 @@ const OUTCOMES = [
 const BONUS_ITEMS = [
   {
     number: '01',
-    theme: 'cream' as const,
+    image: '/toolkit/bonus-01-overlooked-work-checklist.png',
+    alt: 'The Overlooked Work Checklist — Bonus PDF cover by Naomi Osemedua',
     title: 'The Overlooked Work Checklist',
     description:
       'Notice the everyday support, decisions, improvements and problem solving you might otherwise dismiss.',
   },
   {
     number: '02',
-    theme: 'slate' as const,
+    image: '/toolkit/bonus-02-what-i-contributed.png',
+    alt: 'From “I Just Helped” to “Here’s What I Contributed” — Bonus PDF cover by Naomi Osemedua',
     title: 'From “I Just Helped” to “Here’s What I Contributed”',
     description:
       'Use practical examples to explain the value of your experience, including shared work and outcomes without numbers.',
   },
   {
     number: '03',
-    theme: 'olive' as const,
+    image: '/toolkit/bonus-03-career-conversations.png',
+    alt: 'Scripts for Career Conversations — Bonus PDF cover by Naomi Osemedua',
     title: 'Scripts for Career Conversations',
     description:
       'Adapt language for introductions, interviews, feedback requests, performance discussions and career progression.',
   },
   {
     number: '04',
-    theme: 'clay' as const,
+    image: '/toolkit/bonus-04-career-growth-tracker.png',
+    alt: 'The 90 Day Career Growth Tracker — Bonus PDF cover by Naomi Osemedua',
     title: 'The 90 Day Career Growth Tracker',
     description:
       'Record contributions, learning and feedback while following a specific development goal.',
   },
   {
     number: '05',
-    theme: 'stone' as const,
+    image: '/toolkit/bonus-05-ai-cv-prompt-card.png',
+    alt: 'AI CV Prompt Card — Bonus PDF cover by Naomi Osemedua',
     title: 'AI CV Prompt Card',
     description:
       'Give AI accurate evidence and a target role, ask for clarification before drafting and produce wording you understand.',
@@ -150,13 +155,21 @@ export const ToolkitSalesPage: React.FC<ToolkitSalesPageProps> = ({ onNavigate }
     };
   }, []);
 
+  const approvedCheckoutUrl = getApprovedCheckoutUrl();
+
   const handleCheckout = () => {
-    const approvedUrl = getApprovedCheckoutUrl();
-    if (approvedUrl) {
-      window.location.assign(approvedUrl);
+    if (approvedCheckoutUrl) {
+      window.location.assign(approvedCheckoutUrl);
       return;
     }
     dialogRef.current?.showModal();
+  };
+
+  const handleCheckoutLinkClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!approvedCheckoutUrl) {
+      event.preventDefault();
+      dialogRef.current?.showModal();
+    }
   };
 
   const handleCloseDialog = () => {
@@ -201,6 +214,7 @@ export const ToolkitSalesPage: React.FC<ToolkitSalesPageProps> = ({ onNavigate }
         title="Make Your Work Impossible to Ignore | Naomi Osemedua"
         description="Recognise your contributions, document evidence and communicate your value. A practical PDF guide and workbook by Naomi Osemedua, with five bonus PDFs. Preorder ₦9,900. Access 5 December 2026."
         path="/toolkit"
+        image="https://thecentrestagehq.com/toolkit/toolkit-bundle-hero.jpg"
         ogTitle="Make Your Work Impossible to Ignore"
         ogDescription="Turn overlooked contributions into language and evidence you can use. PDF guide, workbook and five bonuses by Naomi Osemedua."
       />
@@ -239,9 +253,14 @@ export const ToolkitSalesPage: React.FC<ToolkitSalesPageProps> = ({ onNavigate }
             <a className="header-link" href="#guarantee">
               Guarantee
             </a>
-            <a className="header-pill" href="#preorder" style={{ textDecoration: 'none' }}>
+            <button
+              type="button"
+              className="header-pill"
+              data-checkout=""
+              onClick={handleCheckout}
+            >
               <span>Preorder · ₦9,900</span>
-            </a>
+            </button>
           </nav>
         </header>
       </div>
@@ -295,7 +314,7 @@ export const ToolkitSalesPage: React.FC<ToolkitSalesPageProps> = ({ onNavigate }
 
             <motion.div
               className="hero-art"
-              aria-label="Digital guide cover mockup"
+              aria-label="Make Your Work Impossible to Ignore complete digital PDF bundle"
               initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
@@ -305,73 +324,19 @@ export const ToolkitSalesPage: React.FC<ToolkitSalesPageProps> = ({ onNavigate }
                 <span className="edition-badge">DIGITAL EDITION</span>
               </div>
 
-              <div className="folio-stage">
-                <div className="folio-shadow" aria-hidden="true" />
-
-                <div className="folio-stack">
-                  {/* Companion Bonus Folio — Left */}
-                  <div className="companion-card companion-card-2" aria-hidden="true">
-                    <span className="companion-kicker">BONUS 03 · PDF</span>
-                    <div className="companion-title">Scripts for Career Conversations</div>
-                    <span className="companion-kicker">NAOMI OSEMEDUA</span>
-                  </div>
-
-                  {/* Companion Bonus Folio — Right */}
-                  <div className="companion-card companion-card-1" aria-hidden="true">
-                    <span className="companion-kicker">BONUS 01 · PDF</span>
-                    <div className="companion-title">The Overlooked Work Checklist</div>
-                    <span className="companion-kicker">NAOMI OSEMEDUA</span>
-                  </div>
-
-                  {/* Main Clothbound Hardcover Folio */}
-                  <div className="book-object">
-                    <div className="book-spine" aria-hidden="true" />
-                    <div className="book-cover">
-                      <div className="book-texture" aria-hidden="true" />
-                      <div className="book-cover-frame" aria-hidden="true" />
-
-                      <div className="book-top-row">
-                        <span className="book-label">PDF GUIDE AND WORKBOOK</span>
-                        <svg
-                          className="book-crest"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          aria-hidden="true"
-                        >
-                          <path
-                            d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"
-                            stroke="currentColor"
-                            strokeWidth="1.1"
-                          />
-                          <circle cx="12" cy="12" r="2" fill="currentColor" />
-                        </svg>
-                      </div>
-
-                      <div className="cover-title">
-                        Make Your Work
-                        <span>Impossible</span>
-                        to Ignore
-                      </div>
-
-                      <div className="cover-rule" aria-hidden="true">
-                        <span className="cover-rule-line" />
-                        <span className="cover-rule-diamond" />
-                        <span className="cover-rule-line" />
-                      </div>
-
-                      <p>
-                        A practical communication toolkit to recognise your contribution, communicate your value and prepare to enter, return to or advance in the workplace.
-                      </p>
-
-                      <div className="book-footer">
-                        <span className="book-author">NAOMI OSEMEDUA</span>
-                        <span className="book-imprint">THE CENTRESTAGE COMPANY</span>
-                      </div>
-                    </div>
-                    <div className="book-pages" aria-hidden="true" />
-                  </div>
-                </div>
-              </div>
+              <a
+                href={approvedCheckoutUrl || '#preorder'}
+                onClick={handleCheckoutLinkClick}
+                className="hero-bundle-frame mockup-link"
+                aria-label="Order Make Your Work Impossible to Ignore complete PDF package"
+              >
+                <img
+                  src="/toolkit/toolkit-bundle-hero.jpg"
+                  alt="Make Your Work Impossible to Ignore Guide and Workbook alongside all five bonus PDFs by Naomi Osemedua"
+                  className="hero-bundle-img"
+                  loading="eager"
+                />
+              </a>
 
               <p className="art-caption">ONE GUIDE AND WORKBOOK · FIVE BONUS PDFs</p>
             </motion.div>
@@ -530,16 +495,18 @@ export const ToolkitSalesPage: React.FC<ToolkitSalesPageProps> = ({ onNavigate }
 
           {/* Flagship Guide + Workbook Card */}
           <motion.article className="flagship-card" {...reveal}>
-            <div className="folio-thumb navy" aria-hidden="true">
-              <div className="folio-thumb-head">
-                <span>GUIDE + WORKBOOK</span>
-                <span>00</span>
-              </div>
-              <div className="folio-thumb-title">
-                Make Your Work <em>Impossible</em> to Ignore
-              </div>
-              <div className="folio-thumb-foot">NAOMI OSEMEDUA</div>
-            </div>
+            <a
+              href={approvedCheckoutUrl || '#preorder'}
+              onClick={handleCheckoutLinkClick}
+              className="mockup-media flagship-mockup mockup-link"
+              aria-label="Order Make Your Work Impossible to Ignore Guide and Workbook"
+            >
+              <img
+                src="/toolkit/main-guide-cover.jpg"
+                alt="Make Your Work Impossible to Ignore — Guide and Workbook cover by Naomi Osemedua"
+                loading="lazy"
+              />
+            </a>
 
             <div className="flagship-body">
               <div className="flagship-meta">
@@ -561,14 +528,14 @@ export const ToolkitSalesPage: React.FC<ToolkitSalesPageProps> = ({ onNavigate }
                 className={`bonus-card${bonus.wide ? ' bonus-card-wide' : ''}`}
                 {...reveal}
               >
-                <div className={`folio-thumb ${bonus.theme}`} aria-hidden="true">
-                  <div className="folio-thumb-head">
-                    <span>BONUS PDF</span>
-                    <span>{bonus.number}</span>
-                  </div>
-                  <div className="folio-thumb-title">{bonus.title}</div>
-                  <div className="folio-thumb-foot">NAOMI OSEMEDUA</div>
-                </div>
+                <a
+                  href={approvedCheckoutUrl || '#preorder'}
+                  onClick={handleCheckoutLinkClick}
+                  className="mockup-media bonus-mockup mockup-link"
+                  aria-label={`Order package including ${bonus.title}`}
+                >
+                  <img src={bonus.image} alt={bonus.alt} loading="lazy" />
+                </a>
 
                 <div>
                   <div className="bonus-card-top">

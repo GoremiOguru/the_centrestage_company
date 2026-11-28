@@ -393,8 +393,8 @@ body.cs-sales-page-active {
 
 .cs-sales-page .hero {
   display: grid;
-  grid-template-columns: 1.06fr 0.94fr;
-  gap: 64px;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 56px;
   align-items: center;
   padding: 58px 0 88px;
 }
@@ -467,29 +467,32 @@ body.cs-sales-page-active {
   color: var(--gold);
 }
 
-/* Editorial Studio Stage for the Book Mockup */
+/* Editorial Studio Stage for the Complete Digital Bundle */
 .cs-sales-page .hero-art {
   position: relative;
   background:
-    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.78) 0%, rgba(242, 235, 223, 0.92) 65%, #e9dfd0 100%);
-  border: 1px solid rgba(166, 124, 55, 0.24);
-  min-height: 620px;
-  padding: 28px 32px 26px;
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.85) 0%, rgba(244, 238, 228, 0.95) 70%, #ede4d6 100%);
+  border: 1px solid rgba(166, 124, 55, 0.28);
+  padding: 24px 26px 22px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
+  gap: 20px;
   overflow: hidden;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.72),
+    0 28px 60px -32px rgba(14, 28, 43, 0.26);
 }
 
 /* Subtle architectural corner hairlines on the studio frame */
 .cs-sales-page .hero-art::before {
   content: "";
   position: absolute;
-  inset: 14px;
+  inset: 11px;
   border: 1px solid rgba(166, 124, 55, 0.16);
   pointer-events: none;
+  z-index: 1;
 }
 
 .cs-sales-page .hero-art-top {
@@ -497,6 +500,7 @@ body.cs-sales-page-active {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   position: relative;
   z-index: 2;
 }
@@ -517,343 +521,31 @@ body.cs-sales-page-active {
   white-space: nowrap;
   color: var(--gold);
   border: 1px solid rgba(166, 124, 55, 0.35);
-  background: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.78);
   padding: 4px 10px;
 }
 
-/* Realistic Tactile Hardcover Folio + Companion Bonus Cards */
-.cs-sales-page .folio-stage {
+.cs-sales-page .hero-bundle-frame {
   position: relative;
+  z-index: 2;
   width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 34px 0 38px;
-  z-index: 2;
-}
-
-/* Soft studio floor contact shadow */
-.cs-sales-page .folio-shadow {
-  position: absolute;
-  bottom: 14px;
-  width: 340px;
-  height: 36px;
-  background: radial-gradient(ellipse at center, rgba(14, 28, 43, 0.32) 0%, rgba(14, 28, 43, 0.12) 48%, transparent 72%);
-  filter: blur(8px);
-  pointer-events: none;
-}
-
-.cs-sales-page .folio-stack {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  isolation: isolate;
-}
-
-/* Companion Bonus Cards peeking cleanly behind the main hardcover (strict 2D z-index, zero 3D clipping) */
-.cs-sales-page .companion-card {
-  position: absolute;
-  width: 210px;
-  aspect-ratio: 2 / 3;
-  border-radius: 2px 5px 5px 2px;
-  padding: 20px 18px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  pointer-events: none;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
-}
-
-.cs-sales-page .companion-card::before {
-  content: "";
-  position: absolute;
-  inset: 9px;
-  border: 1px solid currentColor;
-  opacity: 0.2;
-  pointer-events: none;
-}
-
-/* Right Ivory/White Bonus Book */
-.cs-sales-page .companion-card-1 {
-  z-index: 2;
-  right: -76px;
-  top: 28px;
-  background: linear-gradient(155deg, #ffffff 0%, #f3ece0 100%);
-  border: 1px solid rgba(166, 124, 55, 0.45);
-  box-shadow:
-    3px 2px 0 #dfd6c5,
-    14px 20px 34px rgba(14, 28, 43, 0.18);
-  transform: rotate(8deg);
-  color: var(--navy);
-  text-align: right;
-  align-items: flex-end;
-}
-
-/* Left Deep Olive Bonus Book */
-.cs-sales-page .companion-card-2 {
-  z-index: 1;
-  left: -74px;
-  top: 34px;
-  background: linear-gradient(155deg, #35473d 0%, #223028 100%);
-  border: 1px solid rgba(201, 160, 85, 0.38);
-  box-shadow:
-    -3px 2px 0 #18231d,
-    -12px 20px 34px rgba(14, 28, 43, 0.22);
-  transform: rotate(-8deg);
-  color: #f2e8d4;
-  text-align: left;
-  align-items: flex-start;
-}
-
-.cs-sales-page .companion-kicker {
-  position: relative;
-  z-index: 2;
-  font-size: 7.5px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  opacity: 0.78;
-}
-
-.cs-sales-page .companion-title {
-  position: relative;
-  z-index: 2;
-  font-family: var(--serif);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.2;
-  max-width: 112px;
-  margin-top: auto;
-  margin-bottom: 12px;
-}
-
-.cs-sales-page .folio-stack:hover .companion-card-1 {
-  transform: rotate(11deg) translateX(14px) translateY(-4px);
-}
-
-.cs-sales-page .folio-stack:hover .companion-card-2 {
-  transform: rotate(-11deg) translateX(-14px) translateY(-4px);
-}
-
-/* Main Clothbound Hardcover Folio — always cleanly in front (z-index: 5) */
-.cs-sales-page .book-object {
-  position: relative;
-  z-index: 5;
-  display: flex;
-  align-items: stretch;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
-  filter: drop-shadow(0 24px 36px rgba(14, 28, 43, 0.32));
-}
-
-.cs-sales-page .folio-stack:hover .book-object {
-  transform: translateY(-6px);
-  filter: drop-shadow(0 30px 44px rgba(14, 28, 43, 0.36));
-}
-
-/* Left Hardcover Spine Edge */
-.cs-sales-page .book-spine {
-  width: 15px;
-  background: linear-gradient(
-    90deg,
-    #071019 0%,
-    #14283d 35%,
-    #0b1826 70%,
-    #1c344d 100%
-  );
-  border-radius: 3px 0 0 3px;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
-  position: relative;
-}
-
-/* Front Linen Cover */
-.cs-sales-page .book-cover {
-  width: 268px;
-  aspect-ratio: 2 / 3;
-  position: relative;
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, transparent 42%, rgba(0, 0, 0, 0.22) 100%),
-    linear-gradient(175deg, #13283f 0%, #0d1d2e 55%, #091522 100%);
-  color: #f8f3e8;
-  padding: 25px 24px 22px 28px;
-  border-radius: 0 4px 4px 0;
-  display: flex;
-  flex-direction: column;
   overflow: hidden;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.45);
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  border: 1px solid rgba(166, 124, 55, 0.22);
+  background: #e9dfd1;
+  box-shadow: 0 22px 44px -24px rgba(14, 28, 43, 0.36);
 }
 
-/* Authentic French-joint vertical spine crease */
-.cs-sales-page .book-cover::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 11px;
-  width: 4px;
-  background: linear-gradient(
-    90deg,
-    rgba(0, 0, 0, 0.45) 0%,
-    rgba(255, 255, 255, 0.11) 55%,
-    transparent 100%
-  );
-  pointer-events: none;
-}
-
-/* Subtle gold-foil inset double frame on the book cover */
-.cs-sales-page .book-cover-frame {
-  position: absolute;
-  inset: 13px 13px 13px 22px;
-  border: 1px solid rgba(212, 175, 102, 0.34);
-  pointer-events: none;
-}
-
-.cs-sales-page .book-cover-frame::after {
-  content: "";
-  position: absolute;
-  inset: 4px;
-  border: 1px solid rgba(212, 175, 102, 0.14);
-}
-
-/* Fine woven cloth micro-texture overlay */
-.cs-sales-page .book-texture {
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0),
-    radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 0);
-  background-size: 6px 6px;
-  background-position: 0 0, 3px 3px;
-  pointer-events: none;
-}
-
-.cs-sales-page .book-top-row {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 2px;
-}
-
-.cs-sales-page .book-label {
-  font-family: var(--sans);
-  font-size: 8.5px;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  color: #dfbe7e;
-  text-transform: uppercase;
-}
-
-.cs-sales-page .book-crest {
-  width: 22px;
-  height: 22px;
-  color: #dfbe7e;
-  opacity: 0.9;
-}
-
-.cs-sales-page .cover-title {
-  position: relative;
-  z-index: 2;
-  font-family: var(--serif);
-  font-size: 33px;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  font-weight: 500;
-  margin-top: 26px;
-  color: #fbf7ee;
-}
-
-.cs-sales-page .cover-title span {
+.cs-sales-page .hero-bundle-img {
   display: block;
-  font-style: italic;
-  font-weight: 600;
-  font-size: 40px;
-  background: linear-gradient(135deg, #f3dfad 0%, #d2a95c 55%, #f5e5be 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  margin: 2px 0;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.cs-sales-page .cover-rule {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 18px 0 15px;
-}
-
-.cs-sales-page .cover-rule-line {
-  height: 1px;
-  flex: 1;
-  background: linear-gradient(90deg, rgba(212, 175, 102, 0.85), rgba(212, 175, 102, 0.18));
-}
-
-.cs-sales-page .cover-rule-diamond {
-  width: 6px;
-  height: 6px;
-  background: #d9b56c;
-  transform: rotate(45deg);
-}
-
-.cs-sales-page .book-cover p {
-  position: relative;
-  z-index: 2;
-  font-family: var(--sans);
-  font-size: 10.5px;
-  line-height: 1.65;
-  color: rgba(244, 239, 228, 0.82);
-  margin: 0;
-  max-width: 224px;
-}
-
-.cs-sales-page .book-footer {
-  position: relative;
-  z-index: 2;
-  margin-top: auto;
-  padding-top: 18px;
-  border-top: 1px solid rgba(212, 175, 102, 0.22);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-}
-
-.cs-sales-page .book-author {
-  font-family: var(--serif);
-  letter-spacing: 0.24em;
-  font-size: 11px;
-  font-weight: 600;
-  color: #f3dfad;
-}
-
-.cs-sales-page .book-imprint {
-  font-size: 7px;
-  letter-spacing: 0.24em;
-  color: rgba(244, 239, 228, 0.56);
-  text-transform: uppercase;
-}
-
-/* Realistic Cream Page Block Edge on the Right */
-.cs-sales-page .book-pages {
-  width: 12px;
-  margin: 4px 0;
-  background:
-    repeating-linear-gradient(
-      90deg,
-      #efe8d8 0px,
-      #efe8d8 1.5px,
-      #d8cfbe 1.5px,
-      #d8cfbe 2.5px
-    );
-  border-radius: 0 2px 2px 0;
-  box-shadow: inset 2px 0 4px rgba(14, 28, 43, 0.22);
-  border-top: 1px solid #d5ccb8;
-  border-bottom: 1px solid #c6bca7;
-  border-right: 1px solid #c8beaa;
+.cs-sales-page .hero-art:hover .hero-bundle-img {
+  transform: scale(1.025);
 }
 
 .cs-sales-page .art-caption {
@@ -1176,16 +868,14 @@ body.cs-sales-page-active {
 /* Flagship Main Guide Showcase Card */
 .cs-sales-page .flagship-card {
   display: grid;
-  grid-template-columns: 230px 1fr;
+  grid-template-columns: 260px 1fr;
   gap: 44px;
   align-items: center;
-  padding: 36px 40px;
-  background:
-    radial-gradient(circle at 90% 20%, rgba(201, 160, 85, 0.11), transparent 50%),
-    linear-gradient(135deg, #ffffff 0%, #f8f4ec 100%);
-  border: 1px solid rgba(166, 124, 55, 0.34);
-  margin-bottom: 28px;
-  box-shadow: 0 22px 48px -28px rgba(14, 28, 43, 0.22);
+  padding: 34px 40px;
+  background: #ffffff;
+  border: 1px solid rgba(166, 124, 55, 0.36);
+  margin-bottom: 24px;
+  box-shadow: 0 22px 48px -28px rgba(14, 28, 43, 0.2);
 }
 
 .cs-sales-page .flagship-meta {
@@ -1240,10 +930,10 @@ body.cs-sales-page-active {
 
 .cs-sales-page .bonus-card {
   display: grid;
-  grid-template-columns: 144px 1fr;
-  gap: 26px;
+  grid-template-columns: 180px 1fr;
+  gap: 24px;
   align-items: center;
-  padding: 26px;
+  padding: 22px 26px 22px 18px;
   background: #ffffff;
   border: 1px solid var(--line);
   transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
@@ -1257,7 +947,7 @@ body.cs-sales-page-active {
 
 .cs-sales-page .bonus-card-wide {
   grid-column: span 2;
-  grid-template-columns: 144px 1fr;
+  grid-template-columns: 220px 1fr;
 }
 
 .cs-sales-page .bonus-card-top {
@@ -1281,142 +971,32 @@ body.cs-sales-page-active {
   margin-bottom: 0;
 }
 
-/* Tactile Editorial Folio Covers (Crisp, Realistic, Zero Unreadable Micro-Text) */
-.cs-sales-page .folio-thumb {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  border-radius: 2px 5px 5px 2px;
-  padding: 16px 14px 14px 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
-  box-shadow:
-    -3px 0 0 rgba(0, 0, 0, 0.25),
-    4px 2px 0 #ebe4d6,
-    6px 3px 0 rgba(19, 34, 52, 0.12),
-    10px 16px 26px -10px rgba(14, 28, 43, 0.28);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+/* Real Product Cover Images */
+.cs-sales-page .mockup-link {
+  display: block;
+  text-decoration: none;
+  cursor: pointer;
 }
 
-.cs-sales-page .flagship-card .folio-thumb {
-  padding: 22px 18px 18px 26px;
-}
-
-.cs-sales-page .bonus-card:hover .folio-thumb,
-.cs-sales-page .flagship-card:hover .folio-thumb {
-  transform: translateY(-3px) rotate(-1deg);
-}
-
-/* Spine hinge crease on every cover */
-.cs-sales-page .folio-thumb::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 9px;
-  width: 3px;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.14), transparent);
-  pointer-events: none;
-}
-
-/* Inset hairline border on every cover */
-.cs-sales-page .folio-thumb::after {
-  content: "";
-  position: absolute;
-  inset: 8px 8px 8px 15px;
-  border: 1px solid currentColor;
-  opacity: 0.22;
-  pointer-events: none;
-}
-
-.cs-sales-page .folio-thumb-head {
-  position: relative;
-  z-index: 2;
+.cs-sales-page .mockup-media {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  font-size: 7.5px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  opacity: 0.8;
+  justify-content: center;
+  width: 100%;
+  background: #ffffff;
 }
 
-.cs-sales-page .flagship-card .folio-thumb-head {
-  font-size: 8.5px;
-}
-
-.cs-sales-page .folio-thumb-title {
-  position: relative;
-  z-index: 2;
-  font-family: var(--serif);
-  font-size: 15.5px;
-  font-weight: 600;
-  line-height: 1.16;
-  letter-spacing: -0.01em;
-  margin: auto 0;
-  padding: 8px 0;
-}
-
-.cs-sales-page .flagship-card .folio-thumb-title {
-  font-size: 24px;
-  line-height: 1.08;
-}
-
-.cs-sales-page .flagship-card .folio-thumb-title em {
+.cs-sales-page .mockup-media img {
   display: block;
-  font-style: italic;
-  color: #dfbe7e;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.cs-sales-page .folio-thumb-foot {
-  position: relative;
-  z-index: 2;
-  padding-top: 8px;
-  border-top: 1px solid currentColor;
-  border-top-color: color-mix(in srgb, currentColor 24%, transparent);
-  font-size: 7px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  opacity: 0.78;
-}
-
-.cs-sales-page .flagship-card .folio-thumb-foot {
-  font-size: 8px;
-}
-
-/* Art-Directed Folio Color Editions */
-.cs-sales-page .folio-thumb.navy {
-  background: linear-gradient(160deg, #152b44 0%, #0b1826 100%);
-  color: #f6eedb;
-}
-
-.cs-sales-page .folio-thumb.cream {
-  background: linear-gradient(160deg, #f7f2e8 0%, #e7decb 100%);
-  color: #182b3e;
-}
-
-.cs-sales-page .folio-thumb.slate {
-  background: linear-gradient(160deg, #3c546b 0%, #243749 100%);
-  color: #f9f3e7;
-}
-
-.cs-sales-page .folio-thumb.olive {
-  background: linear-gradient(160deg, #3c4b3f 0%, #232e26 100%);
-  color: #f2ead9;
-}
-
-.cs-sales-page .folio-thumb.clay {
-  background: linear-gradient(160deg, #745546 0%, #4d372d 100%);
-  color: #fbf2e4;
-}
-
-.cs-sales-page .folio-thumb.stone {
-  background: linear-gradient(160deg, #dcdfd8 0%, #c4c9c0 100%);
-  color: #172a38;
+.cs-sales-page .flagship-card:hover .mockup-media img,
+.cs-sales-page .bonus-card:hover .mockup-media img {
+  transform: translateY(-4px) scale(1.025);
 }
 
 /* Package Price Summary Bar */
@@ -1835,33 +1415,7 @@ body.cs-sales-page-active {
   }
 
   .cs-sales-page .hero {
-    gap: 40px;
-  }
-
-  .cs-sales-page .book-cover {
-    width: 244px;
-    padding: 22px 20px 18px 26px;
-  }
-
-  .cs-sales-page .cover-title {
-    font-size: 31px;
-    margin-top: 22px;
-  }
-
-  .cs-sales-page .cover-title span {
-    font-size: 36px;
-  }
-
-  .cs-sales-page .companion-card {
-    width: 186px;
-  }
-
-  .cs-sales-page .companion-card-1 {
-    right: -52px;
-  }
-
-  .cs-sales-page .companion-card-2 {
-    left: -50px;
+    gap: 38px;
   }
 
   .cs-sales-page .pain-layout,
@@ -1875,6 +1429,7 @@ body.cs-sales-page-active {
 
   .cs-sales-page .bonus-card-wide {
     grid-column: span 1;
+    grid-template-columns: 180px 1fr;
   }
 
   .cs-sales-page .final-inner {
@@ -1891,10 +1446,6 @@ body.cs-sales-page-active {
     grid-template-columns: 1fr;
     padding: 36px 0 56px;
     gap: 36px;
-  }
-
-  .cs-sales-page .hero-art {
-    min-height: 520px;
   }
 
   .cs-sales-page .pain-layout,
@@ -1921,12 +1472,12 @@ body.cs-sales-page-active {
 
   .cs-sales-page .flagship-card {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
     padding: 28px 24px;
   }
 
-  .cs-sales-page .flagship-card .folio-thumb {
-    max-width: 210px;
+  .cs-sales-page .flagship-mockup {
+    max-width: 240px;
     margin-inline: auto;
   }
 }
@@ -1984,8 +1535,8 @@ body.cs-sales-page-active {
   }
 
   .cs-sales-page .hero-art {
-    min-height: 460px;
-    padding: 20px 14px;
+    padding: 18px 16px;
+    gap: 14px;
   }
 
   .cs-sales-page .edition-badge {
@@ -1999,39 +1550,6 @@ body.cs-sales-page-active {
 
   .cs-sales-page .purchase-meta .meta-dot {
     display: none;
-  }
-
-  .cs-sales-page .companion-card {
-    display: none;
-  }
-
-  .cs-sales-page .book-cover {
-    width: 248px;
-    aspect-ratio: auto;
-    min-height: 368px;
-    padding: 22px 20px 18px 26px;
-  }
-
-  .cs-sales-page .cover-title {
-    font-size: 28px;
-    margin-top: 18px;
-  }
-
-  .cs-sales-page .cover-title span {
-    font-size: 34px;
-  }
-
-  .cs-sales-page .cover-rule {
-    margin: 14px 0 12px;
-  }
-
-  .cs-sales-page .book-cover p {
-    font-size: 9.5px;
-    line-height: 1.55;
-  }
-
-  .cs-sales-page .book-footer {
-    padding-top: 14px;
   }
 
   .cs-sales-page .bridge-inner {
@@ -2068,23 +1586,20 @@ body.cs-sales-page-active {
     margin-top: 16px;
   }
 
-  .cs-sales-page .bonus-card {
-    grid-template-columns: 112px 1fr;
+  .cs-sales-page .bonus-card,
+  .cs-sales-page .bonus-card-wide {
+    grid-template-columns: 1fr;
     gap: 18px;
-    padding: 20px 18px;
-    align-items: start;
+    padding: 22px 20px;
   }
 
-  .cs-sales-page .folio-thumb {
-    padding: 12px 10px 10px 16px;
-  }
-
-  .cs-sales-page .folio-thumb-title {
-    font-size: 13px;
+  .cs-sales-page .bonus-mockup {
+    max-width: 210px;
+    margin-inline: auto;
   }
 
   .cs-sales-page .bonus-card h3 {
-    font-size: 20px;
+    font-size: 22px;
   }
 
   .cs-sales-page .package-price {
@@ -2172,16 +1687,17 @@ body.cs-sales-page-active {
 
   .cs-sales-page .cta,
   .cs-sales-page .cta::before,
-  .cs-sales-page .book-object,
-  .cs-sales-page .companion-card,
+  .cs-sales-page .hero-bundle-img,
+  .cs-sales-page .mockup-media img,
   .cs-sales-page .bonus-card,
-  .cs-sales-page .folio-thumb,
   .cs-sales-page .sticky-purchase {
     transition: none;
   }
 
   .cs-sales-page .cta:hover,
-  .cs-sales-page .folio-stack:hover .book-object,
+  .cs-sales-page .hero-art:hover .hero-bundle-img,
+  .cs-sales-page .flagship-card:hover .mockup-media img,
+  .cs-sales-page .bonus-card:hover .mockup-media img,
   .cs-sales-page .bonus-card:hover {
     transform: none;
   }

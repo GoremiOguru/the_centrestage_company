@@ -33,7 +33,8 @@ const routes = [
     title: 'Make Your Work Impossible to Ignore | Naomi Osemedua',
     description: 'Recognise your contributions, document evidence and communicate your value. A practical PDF guide and workbook by Naomi Osemedua, with five bonus PDFs. Preorder ₦9,900. Access 5 December 2026.',
     ogTitle: 'Make Your Work Impossible to Ignore',
-    ogDescription: 'Turn overlooked contributions into language and evidence you can use. PDF guide, workbook and five bonuses by Naomi Osemedua.'
+    ogDescription: 'Turn overlooked contributions into language and evidence you can use. PDF guide, workbook and five bonuses by Naomi Osemedua.',
+    ogImage: 'https://thecentrestagehq.com/toolkit/toolkit-bundle-hero.jpg'
   },
   {
     path: '/make-your-work-impossible-to-ignore',
@@ -41,7 +42,8 @@ const routes = [
     title: 'Make Your Work Impossible to Ignore | Naomi Osemedua',
     description: 'Recognise your contributions, document evidence and communicate your value. A practical PDF guide and workbook by Naomi Osemedua, with five bonus PDFs. Preorder ₦9,900. Access 5 December 2026.',
     ogTitle: 'Make Your Work Impossible to Ignore',
-    ogDescription: 'Turn overlooked contributions into language and evidence you can use. PDF guide, workbook and five bonuses by Naomi Osemedua.'
+    ogDescription: 'Turn overlooked contributions into language and evidence you can use. PDF guide, workbook and five bonuses by Naomi Osemedua.',
+    ogImage: 'https://thecentrestagehq.com/toolkit/toolkit-bundle-hero.jpg'
   }
 ];
 
@@ -89,6 +91,12 @@ function generateRoutes() {
       /<meta\s+property="og:description"\s+content=".*?"\s*\/?>/i,
       `<meta property="og:description" content="${ogDescription}" />`
     );
+    if (route.ogImage) {
+      routeHtml = routeHtml.replace(
+        /<meta\s+property="og:image"\s+content=".*?"\s*\/?>/i,
+        `<meta property="og:image" content="${route.ogImage}" />`
+      );
+    }
 
     // 5. Twitter tags
     routeHtml = routeHtml.replace(
@@ -103,6 +111,12 @@ function generateRoutes() {
       /<meta\s+name="twitter:description"\s+content=".*?"\s*\/?>/i,
       `<meta name="twitter:description" content="${ogDescription}" />`
     );
+    if (route.ogImage) {
+      routeHtml = routeHtml.replace(
+        /<meta\s+name="twitter:image"\s+content=".*?"\s*\/?>/i,
+        `<meta name="twitter:image" content="${route.ogImage}" />`
+      );
+    }
 
     const routeDir = path.join(distDir, route.path.replace(/^\//, ''));
     if (!fs.existsSync(routeDir)) {
