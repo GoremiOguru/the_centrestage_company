@@ -64,7 +64,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
       {!bannerDismissed && (
         <div
           role="region"
-          aria-label="Toolkit preorder announcement"
+          aria-label="Toolkit launch announcement"
           className="fixed top-0 left-0 right-0 z-50 h-[38px] sm:h-[40px] bg-gradient-to-r from-[#101c2b] via-[#132436] to-[#101c2b] border-b border-[#d4af37]/35 text-neutral-100 overflow-hidden"
         >
           <div className="max-w-7xl mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2">
@@ -75,15 +75,14 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
             >
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-[#d4af37] text-black font-bold text-[9px] sm:text-[10px] tracking-[0.14em] uppercase flex-shrink-0">
                 <Sparkles className="w-2.5 h-2.5" />
-                <span>Preorder</span>
+                <span>New</span>
               </span>
               <span className="truncate text-neutral-100 font-medium">
-                <span className="hidden md:inline">Black Friday Preorder · </span>
                 <strong className="text-white font-semibold">Make Your Work Impossible to Ignore</strong>
                 <span className="hidden sm:inline text-neutral-300"> — Guide + Workbook + 5 Bonuses · ₦9,900</span>
               </span>
               <span className="inline-flex items-center gap-1 text-[#d4af37] group-hover:text-white font-semibold underline underline-offset-2 decoration-[#d4af37]/60 flex-shrink-0 transition-colors">
-                <span>Explore</span>
+                <span>Order Now</span>
                 <ArrowUpRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
             </button>
@@ -92,7 +91,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
               type="button"
               onClick={handleDismissBanner}
               className="p-1 text-neutral-400 hover:text-white hover:bg-white/10 rounded-full transition-colors flex-shrink-0"
-              aria-label="Dismiss preorder announcement"
+              aria-label="Dismiss toolkit announcement"
               title="Dismiss announcement"
             >
               <X className="w-3.5 h-3.5" />
@@ -214,7 +213,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                     <span>{item.label}</span>
                     {isToolkit && (
                       <span className="px-2 py-0.5 text-[10px] font-sans bg-[#d4af37] text-black font-bold rounded-sm uppercase tracking-wider">
-                        Preorder
+                        Order Now
                       </span>
                     )}
                   </span>

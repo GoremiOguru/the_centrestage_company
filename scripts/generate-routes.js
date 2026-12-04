@@ -31,7 +31,7 @@ const routes = [
     path: '/toolkit',
     canonicalPath: '/toolkit',
     title: 'Make Your Work Impossible to Ignore | Naomi Osemedua',
-    description: 'Recognise your contributions, document evidence and communicate your value. A practical PDF guide and workbook by Naomi Osemedua, with five bonus PDFs. Preorder ₦9,900. Access 5 December 2026.',
+    description: 'Recognise your contributions, document evidence and communicate your value. A practical PDF guide and workbook by Naomi Osemedua, with five bonus PDFs. Order now for ₦9,900.',
     ogTitle: 'Make Your Work Impossible to Ignore',
     ogDescription: 'Turn overlooked contributions into language and evidence you can use. PDF guide, workbook and five bonuses by Naomi Osemedua.',
     ogImage: 'https://thecentrestagehq.com/toolkit/toolkit-bundle-hero.jpg'
@@ -40,7 +40,7 @@ const routes = [
     path: '/make-your-work-impossible-to-ignore',
     canonicalPath: '/toolkit',
     title: 'Make Your Work Impossible to Ignore | Naomi Osemedua',
-    description: 'Recognise your contributions, document evidence and communicate your value. A practical PDF guide and workbook by Naomi Osemedua, with five bonus PDFs. Preorder ₦9,900. Access 5 December 2026.',
+    description: 'Recognise your contributions, document evidence and communicate your value. A practical PDF guide and workbook by Naomi Osemedua, with five bonus PDFs. Order now for ₦9,900.',
     ogTitle: 'Make Your Work Impossible to Ignore',
     ogDescription: 'Turn overlooked contributions into language and evidence you can use. PDF guide, workbook and five bonuses by Naomi Osemedua.',
     ogImage: 'https://thecentrestagehq.com/toolkit/toolkit-bundle-hero.jpg'

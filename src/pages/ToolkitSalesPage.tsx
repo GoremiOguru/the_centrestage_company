@@ -212,7 +212,7 @@ export const ToolkitSalesPage: React.FC<ToolkitSalesPageProps> = ({ onNavigate }
     <div className="cs-sales-page">
       <SEOHead
         title="Make Your Work Impossible to Ignore | Naomi Osemedua"
-        description="Recognise your contributions, document evidence and communicate your value. A practical PDF guide and workbook by Naomi Osemedua, with five bonus PDFs. Preorder ₦9,900. Access 5 December 2026."
+        description="Recognise your contributions, document evidence and communicate your value. A practical PDF guide and workbook by Naomi Osemedua, with five bonus PDFs. Order now for ₦9,900."
         path="/toolkit"
         image="https://thecentrestagehq.com/toolkit/toolkit-bundle-hero.jpg"
         ogTitle="Make Your Work Impossible to Ignore"
@@ -224,8 +224,8 @@ export const ToolkitSalesPage: React.FC<ToolkitSalesPageProps> = ({ onNavigate }
       </a>
 
       <div className="announcement">
-        <strong>Black Friday preorder</strong> · PDF guide and workbook + 5 bonus PDFs for{' '}
-        <strong>₦9,900</strong> · Access from <strong>5 December 2026</strong>
+        <strong>Now Available</strong> · PDF guide and workbook + 5 bonus PDFs for{' '}
+        <strong>₦9,900</strong> · Instant digital PDF package
       </div>
 
       <div className="site-header-shell">
@@ -259,7 +259,7 @@ export const ToolkitSalesPage: React.FC<ToolkitSalesPageProps> = ({ onNavigate }
               data-checkout=""
               onClick={handleCheckout}
             >
-              <span>Preorder · ₦9,900</span>
+              <span>Order Now · ₦9,900</span>
             </button>
           </nav>
         </header>
@@ -293,17 +293,13 @@ export const ToolkitSalesPage: React.FC<ToolkitSalesPageProps> = ({ onNavigate }
               </p>
               <div className="purchase">
                 <button type="button" className="cta" data-checkout="" onClick={handleCheckout}>
-                  <span>Preorder the Guide + Workbook + 5 Bonuses for ₦9,900</span>
+                  <span>Order Now — Guide + Workbook + 5 Bonuses for ₦9,900</span>
                   <ArrowRight className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
                 </button>
                 <p className="purchase-meta">
                   <span>
-                    Access from <strong>5 December 2026</strong>
+                    <strong>Digital PDF package</strong>
                   </span>
-                  <span className="meta-dot" aria-hidden="true">
-                    ·
-                  </span>
-                  <span>Digital PDF package</span>
                   <span className="meta-dot" aria-hidden="true">
                     ·
                   </span>
@@ -452,17 +448,13 @@ export const ToolkitSalesPage: React.FC<ToolkitSalesPageProps> = ({ onNavigate }
               </p>
               <div className="purchase">
                 <button type="button" className="cta" data-checkout="" onClick={handleCheckout}>
-                  <span>Preorder the Guide + Workbook + 5 Bonuses for ₦9,900</span>
+                  <span>Order Now — Guide + Workbook + 5 Bonuses for ₦9,900</span>
                   <ArrowRight className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
                 </button>
                 <p className="purchase-meta">
                   <span>
-                    Access from <strong>5 December 2026</strong>
+                    <strong>Digital PDF package</strong>
                   </span>
-                  <span className="meta-dot" aria-hidden="true">
-                    ·
-                  </span>
-                  <span>Digital PDF package</span>
                   <span className="meta-dot" aria-hidden="true">
                     ·
                   </span>
@@ -552,7 +544,7 @@ export const ToolkitSalesPage: React.FC<ToolkitSalesPageProps> = ({ onNavigate }
           <motion.div className="package-price" {...reveal}>
             <div className="package-price-label">
               <small>ONE COMPLETE PAYMENT · NO SUBSCRIPTION</small>
-              <span>Your Black Friday preorder price</span>
+              <span>Complete PDF package price</span>
             </div>
             <strong>₦9,900</strong>
           </motion.div>
@@ -602,23 +594,21 @@ export const ToolkitSalesPage: React.FC<ToolkitSalesPageProps> = ({ onNavigate }
             </motion.div>
 
             <motion.div className="order-panel" {...reveal}>
-              <p className="eyebrow">BLACK FRIDAY PREORDER</p>
+              <p className="eyebrow">COMPLETE DIGITAL PACKAGE</p>
               <div className="price">₦9,900</div>
               <p>
                 PDF guide and workbook
                 <br />+ all 5 bonus PDFs
               </p>
               <button type="button" data-checkout="" className="cta light" onClick={handleCheckout}>
-                <span>Preorder My Complete PDF Package</span>
+                <span>Order Now — My Complete PDF Package</span>
                 <ArrowRight className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
               </button>
               <p className="delivery">
-                Order confirmation after payment
-                <br />
-                <strong>Access from 5 December 2026</strong>
+                Order confirmation and digital delivery after payment
               </p>
               <p className="preorder-note">
-                This is a preorder for a digital resource currently being completed. Videos and personal coaching are not included in this package.
+                Digital PDF package. Videos and personal coaching are not included in this package.
               </p>
             </motion.div>
           </div>
@@ -669,13 +659,13 @@ export const ToolkitSalesPage: React.FC<ToolkitSalesPageProps> = ({ onNavigate }
 
       <aside
         className={`sticky-purchase${showStickyBar ? ' is-visible' : ''}`}
-        aria-label="Preorder package"
+        aria-label="Order package"
         aria-hidden={!showStickyBar}
       >
         <div className="sticky-inner">
           <div>
             <b>Make Your Work Impossible to Ignore</b>
-            <span>Access from 5 December 2026</span>
+            <span>PDF Guide + Workbook + 5 Bonuses</span>
           </div>
           <strong>₦9,900</strong>
           <button
@@ -685,7 +675,7 @@ export const ToolkitSalesPage: React.FC<ToolkitSalesPageProps> = ({ onNavigate }
             tabIndex={showStickyBar ? 0 : -1}
             onClick={handleCheckout}
           >
-            Preorder Now
+            Order Now
           </button>
         </div>
       </aside>
@@ -704,13 +694,13 @@ export const ToolkitSalesPage: React.FC<ToolkitSalesPageProps> = ({ onNavigate }
         >
           ×
         </button>
-        <p className="eyebrow">PREORDER PREVIEW</p>
+        <p className="eyebrow">TOOLKIT ORDER</p>
         <h2 id="checkout-title">The toolkit is taking shape.</h2>
         <p>
           This page is a design preview. Checkout has not been connected yet, so no payment will be taken here.
         </p>
-        <p>The complete PDF package is ₦9,900, with access from 5 December 2026.</p>
-        <a href="mailto:hello@thecentrestagehq.com">Contact CentreStage about the preorder</a>
+        <p>The complete PDF package is ₦9,900.</p>
+        <a href="mailto:hello@thecentrestagehq.com">Contact CentreStage about the toolkit</a>
         <button type="button" className="cta dialog-dismiss" onClick={handleCloseDialog}>
           Continue exploring
         </button>
